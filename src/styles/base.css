@@ -1,0 +1,28 @@
+:root {
+  --bg: #070d16;
+  --card: #0f1923;
+  --borda: #1b2a38;
+  --texto: #f2f6fa;
+  --suave: #8fa3b5;
+  --acento: #14d9c4;
+  --alerta: #ff9f43;
+  --sucesso: #4cd964;
+  --erro: #ff6b6b;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+* { box-sizing: border-box; }
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--texto);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* A TV escala tudo em rem a partir da largura da tela (16px em 1920px) */
+html { font-size: clamp(10px, 0.8334vw, 40px); }
+/* O admin usa tamanho normal e rolagem */
+html.admin { font-size: 16px; }
+html.admin, html.admin body, html.admin #root { height: auto; min-height: 100%; overflow: auto; }

@@ -1,0 +1,105 @@
+/* ---------- Tela inicial ---------- */
+.tela-inicial { position: absolute; inset: 0; z-index: 100; display: flex; justify-content: center; align-items: center; background: #121212; }
+.tela-inicial button { padding: 1.25rem 2.5rem; font-size: 1.5rem; font-weight: bold; color: #fff; background: #28a745; border: 4px solid transparent; border-radius: 8px; cursor: pointer; transition: background .3s; }
+.tela-inicial button:hover { background: #218838; }
+.tela-inicial button:focus-visible { outline: none; border-color: #fff; }
+
+/* ---------- Layout principal ---------- */
+.tv {
+  display: none;
+  width: 100vw; height: 100vh;
+  padding: .8rem; gap: .8rem;
+  grid-template-columns: minmax(0, 1fr) 26rem;
+  transition: grid-template-columns .9s var(--ease), padding .9s var(--ease), gap .9s var(--ease);
+}
+.tv.on { display: grid; }
+.tv.expandido { grid-template-columns: minmax(0, 1fr) 0rem; padding: 0; gap: 0; }
+
+.painel { background: var(--card); border: 1px solid var(--borda); border-radius: 1.2rem; min-height: 0; min-width: 0; }
+.palco { position: relative; overflow: hidden; transition: border-radius .9s var(--ease), border-color .9s var(--ease); }
+.tv.expandido .palco { border-radius: 0; border-color: transparent; }
+
+/* ---------- Palco: camadas animadas ---------- */
+.camada { position: absolute; inset: 0; will-change: opacity, transform; backface-visibility: hidden; }
+.midia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.camada-widget { position: absolute; inset: 0; }
+.vazio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.vazio h1 { margin: 0 0 .4rem; font-size: 2.6rem; }
+.vazio p { margin: 0; color: var(--suave); font-size: 1.1rem; }
+
+.progresso { position: absolute; left: 0; right: 0; bottom: 0; height: .25rem; background: var(--acento); opacity: .55; transform-origin: left center; z-index: 40; pointer-events: none; }
+
+/* ---------- Controles (invisíveis até abrir) ---------- */
+.controles { position: absolute; right: 1rem; bottom: 1rem; z-index: 50; display: flex; gap: .6rem; opacity: .08; transition: opacity .3s; }
+.controles:hover, .controles.aberto, body.mouse-ativo .controles { opacity: .9; }
+.ctl-btn { min-width: 3rem; height: 3rem; padding: 0 .8rem; font-size: 1.05rem; color: #fff; background: rgba(255,255,255,.18); border: 3px solid transparent; border-radius: 999px; cursor: pointer; }
+.ctl-btn.focado, .ctl-btn:focus-visible { outline: none; border-color: #fff; background: rgba(20,217,196,.45); }
+
+/* ---------- Barra lateral ---------- */
+.lateral { display: flex; flex-direction: column; gap: .8rem; min-height: 0; min-width: 0; overflow: hidden; transition: opacity .6s var(--ease), transform .9s var(--ease); }
+.lateral.escondida { opacity: 0; transform: translateX(2rem); pointer-events: none; }
+.bloco { padding: 1.3rem 1.4rem; }
+.relogio { font-size: 4.6rem; font-weight: 800; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.data { margin-top: .7rem; font-size: 1.15rem; color: var(--suave); }
+.rotulo { display: flex; align-items: center; justify-content: space-between; font-size: .95rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--acento); }
+.rotulo > span { display: flex; align-items: center; gap: .5rem; }
+.clima-corpo { display: flex; justify-content: space-between; align-items: flex-end; margin-top: .9rem; }
+.clima-temp { font-size: 4.6rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.clima-extra { text-align: right; font-size: .95rem; color: var(--suave); line-height: 1.8; white-space: nowrap; }
+.aniv { flex: 1; display: flex; flex-direction: column; min-height: 0; background: linear-gradient(160deg, #0f1f2b 0%, #0f1923 60%); }
+.btn-csv { background: none; border: 0; color: var(--acento); font-size: 1rem; opacity: .15; cursor: pointer; padding: .2rem .4rem; }
+.btn-csv:hover, .btn-csv:focus-visible { opacity: 1; outline: none; }
+.lista-aniv { flex: 1; margin-top: 1rem; }
+
+/* ---------- Rolagem automática ---------- */
+.rolagem { position: relative; overflow: hidden; min-height: 0; }
+.rolagem-interna { will-change: transform; }
+
+/* ---------- Aniversariantes ---------- */
+.vazio-aniv { color: var(--suave); font-size: 1.05rem; }
+.aniv-item { display: flex; align-items: center; gap: .9rem; padding: .55rem .6rem; margin-bottom: .45rem; border-radius: .8rem; border: 1px solid transparent; }
+.aniv-item.passou { opacity: .5; }
+.aniv-item.hoje { background: rgba(20,217,196,.12); border-color: var(--acento); }
+.aniv-dia { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #17303a; color: var(--acento); font-weight: 800; font-size: 1.1rem; }
+.aniv-item.hoje .aniv-dia { background: var(--acento); color: #04211e; }
+.aniv-nome { font-size: 1.1rem; font-weight: 600; }
+.aniv-setor { font-size: .85rem; color: var(--suave); margin-top: .1rem; }
+
+/* ---------- Widgets em tela cheia (programação) ---------- */
+.suave { color: var(--suave); }
+.w-centro { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3rem; background: radial-gradient(ellipse at 30% 20%, #12303a 0%, var(--card) 60%); }
+.w-rotulo { font-size: 1.6rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); margin-bottom: 1.2rem; }
+.w-sub { font-size: 2rem; color: var(--suave); margin-top: 1rem; }
+.w-relogio { font-size: 15rem; font-weight: 800; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+
+.w-clima-topo { display: flex; align-items: center; gap: 2rem; }
+.w-clima-icone { font-size: 9rem; line-height: 1; }
+.w-clima-temp { font-size: 13rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.w-clima-dias { display: flex; gap: 2rem; margin-top: 3rem; }
+.w-clima-dia { min-width: 14rem; padding: 1.2rem 1.6rem; border-radius: 1.2rem; background: rgba(255,255,255,.05); border: 1px solid var(--borda); font-size: 1.7rem; font-weight: 600; }
+.w-clima-dia-nome { font-size: 1.2rem; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
+.w-clima-dia-icone { font-size: 3.4rem; margin: .4rem 0; }
+
+.w-aniv { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 2.4rem 3rem; background: radial-gradient(ellipse at 20% 0%, #14323d 0%, var(--card) 65%); }
+.w-aniv-titulo { font-size: 3rem; font-weight: 800; margin-bottom: 1.6rem; }
+.aniv-palco-lista { flex: 1; }
+.aniv-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); gap: .8rem 1.4rem; }
+.w-aniv .aniv-item { margin: 0; padding: .9rem 1rem; background: rgba(255,255,255,.04); }
+.w-aniv .aniv-item.hoje { background: rgba(20,217,196,.14); }
+.w-aniv .aniv-dia { width: 3.6rem; height: 3.6rem; font-size: 1.5rem; }
+.w-aniv .aniv-nome { font-size: 1.4rem; }
+.w-aniv .aniv-setor { font-size: 1rem; }
+
+.w-aviso-titulo { margin: 0; font-size: 5.5rem; line-height: 1.1; max-width: 80%; }
+.w-aviso-texto { margin: 2rem 0 0; font-size: 2.8rem; line-height: 1.35; max-width: 75%; color: #cfdbe6; white-space: pre-line; }
+.w-aviso.tema-alerta { background: radial-gradient(ellipse at 30% 20%, #4a2a0c 0%, var(--card) 65%); }
+.w-aviso.tema-alerta .w-aviso-titulo { color: var(--alerta); }
+.w-aviso.tema-sucesso { background: radial-gradient(ellipse at 30% 20%, #0f3d1d 0%, var(--card) 65%); }
+.w-aviso.tema-sucesso .w-aviso-titulo { color: var(--sucesso); }
+
+.w-conta { display: flex; gap: 2rem; }
+.w-conta-bloco { min-width: 15rem; padding: 2rem 1rem; border-radius: 1.4rem; background: rgba(255,255,255,.05); border: 1px solid var(--borda); }
+.w-conta-num { font-size: 9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.w-conta-rot { margin-top: .6rem; font-size: 1.5rem; color: var(--suave); text-transform: uppercase; letter-spacing: .12em; }
+
+.w-embed { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }

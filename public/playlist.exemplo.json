@@ -1,0 +1,45 @@
+[
+  {
+    "tipo": "image",
+    "nome": "Aviso Sala de Reunião",
+    "url": "https://dblpl.s3.us-east-1.amazonaws.com/TV-Corporativa/Aviso+Sala+Reuni%C3%A3o.png",
+    "duracao": 10
+  },
+  {
+    "tipo": "widget",
+    "widget": "aniversariantes",
+    "nome": "Aniversariantes do mês",
+    "duracao": 20,
+    "telaCheia": true,
+    "transicao": "slide",
+    "props": { "escopo": "mes" }
+  },
+  {
+    "tipo": "widget",
+    "widget": "aviso",
+    "nome": "Plantão de dúvidas",
+    "duracao": 15,
+    "transicao": "zoom",
+    "props": { "titulo": "Plantão de dúvidas", "texto": "Toda quinta, às 14h, na sala 3", "tema": "padrao" }
+  },
+  {
+    "tipo": "widget",
+    "widget": "clima",
+    "duracao": 12,
+    "telaCheia": true
+  },
+  {
+    "tipo": "widget",
+    "widget": "contagem",
+    "nome": "Recesso de fim de ano",
+    "duracao": 15,
+    "props": { "titulo": "Faltam para o recesso", "alvo": "2026-12-24T12:00" }
+  },
+  {
+    "tipo": "video",
+    "nome": "Vídeo do RH",
+    "url": "https://dblpl.s3.us-east-1.amazonaws.com/TV-Corporativa/RH+-+V%C3%ADdeo+.mp4",
+    "dataInicio": "01/12/2026 08:00:00",
+    "dataFim": "31/12/2026 18:00:00"
+  }
+]
