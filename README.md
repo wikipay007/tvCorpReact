@@ -74,3 +74,4 @@ Os CSVs em `public/data/` são somados; o mês exibido é o atual (ou o mais pr�
   comprimida (720p/1080p, H.264) para a TV.
 - Modo `firebase`: a TV lê `config/playlist` do Firestore sem login, então a regra de leitura desse documento precisa ser pública.
 # tvCorp
+# tvCorpReact
